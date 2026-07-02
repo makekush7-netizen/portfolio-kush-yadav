@@ -1,0 +1,54 @@
+.dossier-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.dossier-bio {
+  color: var(--white-soft);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.dossier-bio p { margin-bottom: 20px; }
+
+.dossier-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.stat-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.stat-sub {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--cream);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-top: auto;
+}
+
+@media (max-width: 900px) {
+  .dossier-layout { grid-template-columns: 1fr; gap: 40px; }
+}

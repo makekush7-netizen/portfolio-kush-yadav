@@ -1,0 +1,184 @@
+.hero-section {
+  min-height: 100vh;
+  padding-top: 80px;
+}
+
+.hero-layout {
+  display: grid;
+  grid-template-columns: 23% 54% 23%;
+  align-items: center;
+  min-height: calc(100vh - 160px);
+  gap: 0;
+}
+
+/* LEFT */
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 5;        /* above the sphere */
+  position: relative;
+  padding-right: 8px;
+}
+
+.hero-hud-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-dot { color: var(--gold); }
+
+.hero-line {
+  height: 1px;
+  background-color: var(--border);
+  width: 100%;
+  margin: 12px 0 24px;
+}
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 96px;
+  color: var(--cream);
+  letter-spacing: 0.05em;
+  line-height: 0.85;
+  margin-bottom: 24px;
+}
+
+.hero-title-gold { color: var(--gold); }
+
+.hero-subtitle {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  color: var(--white-soft);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+}
+
+.hero-cta {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--gold);
+  text-decoration: none;
+  letter-spacing: 0.1em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.3s;
+}
+
+.hero-cta:hover { color: var(--cream); }
+
+.cta-arrow { animation: bounce 2s infinite; display: inline-block; }
+
+/* CENTER — sphere sits BEHIND text and photo (z-index: 1) */
+.hero-center {
+  position: relative;
+  height: 580px;
+  min-height: 580px;
+  /* Wider than the column so rings never clip:
+     extra 15% bleeds into adjacent columns on each side */
+  width: 130%;
+  margin-left: -15%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;   /* allow rings to extend beyond bounds */
+  pointer-events: auto;
+  z-index: 1;          /* behind hero-left (z:5) and hero-right (z:5) */
+}
+
+/* RIGHT */
+.hero-right {
+  position: relative;
+  height: 100%;
+  min-height: 420px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 5;        /* above the sphere */
+}
+
+.kush-glow-backdrop {
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  bottom: 20px;
+  background: radial-gradient(
+    circle,
+    rgba(201,168,76,0.30) 0%,
+    rgba(201,168,76,0.06) 55%,
+    transparent 75%
+  );
+  border-radius: 50%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.kush-photo {
+  height: 92%;
+  max-height: 500px;
+  object-fit: contain;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 0 20px rgba(201,168,76,0.3))
+          drop-shadow(0 0 60px rgba(201,168,76,0.1));
+  animation: float 6s ease-in-out infinite;
+}
+
+.hero-profile-card {
+  position: absolute;
+  bottom: 30px;
+  left: -30px;
+  width: 240px;
+  z-index: 3;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  border-color: var(--gold) !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.8);
+  padding: 14px;
+}
+
+.profile-header {
+  color: var(--gold);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+}
+
+.profile-row {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  margin-bottom: 4px;
+}
+
+.plabel { color: var(--muted); }
+.pval   { color: var(--cream); display: flex; align-items: center; }
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .hero-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    gap: 48px;
+    padding-top: 40px;
+  }
+  .hero-left { align-items: center; text-align: center; padding-right: 0; }
+  .hero-title { font-size: 72px; }
+  .hero-center { min-height: 380px; width: 100%; margin-left: 0; }
+  .hero-right { min-height: 350px; justify-content: center; }
+  .hero-profile-card { left: 50%; transform: translateX(-50%); bottom: 0; }
+}
+
+@media (max-width: 600px) {
+  .hero-title { font-size: 52px; }
+  .hero-subtitle { font-size: 10px; }
+}

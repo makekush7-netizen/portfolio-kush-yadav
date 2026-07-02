@@ -1,0 +1,259 @@
+.dyson-mount-container {
+  width: 100%;
+  height: 100%;
+  min-height: 580px;
+  overflow: visible;
+}
+
+.dyson-mount {
+  width: 100%;
+  height: 100%;
+  min-height: 580px;
+  position: relative;
+  cursor: grab;
+  pointer-events: auto;
+  overflow: visible;
+}
+
+.dyson-mount:active { cursor: grabbing; }
+
+.dyson-mount canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: auto;
+}
+
+.dyson-hint {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  color: rgba(201, 168, 76, 0.45);
+  letter-spacing: 0.15em;
+  pointer-events: none;
+  z-index: 10;
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* Loader styling */
+.dyson-loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: transparent;
+  z-index: 15;
+}
+
+.loader-spinner {
+  width: 40px;
+  height: 40px;
+  border: 2px solid rgba(201, 168, 76, 0.1);
+  border-top-color: var(--gold, #c9a84c);
+  border-radius: 50%;
+  animation: dyson-spin 1s linear infinite;
+}
+
+.loader-text {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: var(--gold, #c9a84c);
+  letter-spacing: 0.15em;
+  opacity: 0.8;
+  animation: dyson-pulse 2s ease-in-out infinite;
+}
+
+@keyframes dyson-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes dyson-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+
+/* ── Debug Panel ─────────────────────────────────────────────────────────── */
+.ddp {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 20;
+  width: 230px;
+  background: rgba(8, 8, 12, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(201, 168, 76, 0.3);
+  border-radius: 8px;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: #ccc;
+  pointer-events: auto;
+  user-select: none;
+}
+
+.ddp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 10px;
+  color: #c9a84c;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+}
+
+.ddp-header:hover { color: #e8c96a; }
+
+.ddp-body {
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ddp-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  padding-bottom: 8px;
+}
+
+.ddp-section:last-child { border-bottom: none; padding-bottom: 0; }
+
+.ddp-title {
+  font-size: 9px;
+  color: rgba(201,168,76,0.8);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ddp-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 9px;
+  color: rgba(201,168,76,0.8);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ddp-allbtns { display: flex; gap: 4px; }
+
+.ddp-code {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: #7cffc4;
+  background: rgba(0,255,150,0.05);
+  padding: 2px 6px;
+  border-radius: 3px;
+  border: 1px solid rgba(0,255,150,0.1);
+}
+
+.ddp-btn {
+  margin-top: 4px;
+  background: rgba(201,168,76,0.12);
+  border: 1px solid rgba(201,168,76,0.35);
+  color: #c9a84c;
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  padding: 4px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  transition: background 0.2s;
+}
+
+.ddp-btn:hover { background: rgba(201,168,76,0.25); }
+
+.ddp-sm { margin-top: 0; padding: 2px 6px; }
+
+.ddp-slider {
+  width: 100%;
+  accent-color: #c9a84c;
+  cursor: pointer;
+}
+
+.ddp-anim-list {
+  max-height: 180px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-right: 2px;
+  margin-top: 4px;
+}
+
+.ddp-anim-list::-webkit-scrollbar { width: 3px; }
+.ddp-anim-list::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); }
+.ddp-anim-list::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.3); border-radius: 2px; }
+
+.ddp-anim-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+  cursor: pointer;
+  padding: 3px 4px;
+  border-radius: 3px;
+  transition: background 0.15s;
+}
+
+.ddp-anim-item:hover { background: rgba(201,168,76,0.07); }
+
+.ddp-anim-item input[type="checkbox"] {
+  accent-color: #c9a84c;
+  cursor: pointer;
+  flex-shrink: 0;
+  width: 11px;
+  height: 11px;
+}
+
+.ddp-anim-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #ddd;
+}
+
+.ddp-dur {
+  flex-shrink: 0;
+  color: rgba(201,168,76,0.5);
+  font-size: 8px;
+}
+
+.ddp-loading {
+  font-size: 9px;
+  color: rgba(255,255,255,0.3);
+  font-style: italic;
+  padding: 4px;
+}
+
+.ddp-copy {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+  margin-top: 0;
+  letter-spacing: 0.08em;
+  font-size: 10px;
+  padding: 6px 10px;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.ddp-copy--done {
+  background: rgba(80, 220, 120, 0.15) !important;
+  border-color: rgba(80, 220, 120, 0.5) !important;
+  color: #7cffc4 !important;
+}
+
