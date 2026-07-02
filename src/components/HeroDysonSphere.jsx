@@ -43,6 +43,7 @@ export default function HeroDysonSphere({ isAppReady = true }) {
   const mountRef = useRef(null);
   const [loading, setLoading] = useState(true);
   const modelLoadedRef = useRef(false);
+  const isAppReadyRef = useRef(isAppReady);
   const cinematicStartRef = useRef(-1);
 
   // Keep a ref to the loaded model and parameters so we can animate it
@@ -54,6 +55,7 @@ export default function HeroDysonSphere({ isAppReady = true }) {
 
   // Trigger cinematic scale animation once APP is ready and MODEL is loaded
   useEffect(() => {
+    isAppReadyRef.current = isAppReady;
     if (isAppReady && modelLoadedRef.current && cinematicStartRef.current === -1) {
       // Set to 0 to trigger the animation time diff logic in render loop
       cinematicStartRef.current = 0; 
@@ -234,6 +236,9 @@ export default function HeroDysonSphere({ isAppReady = true }) {
       // Hide loader and state that model has finished loading
       setLoading(false);
       modelLoadedRef.current = true;
+      if (isAppReadyRef.current && cinematicStartRef.current === -1) {
+        cinematicStartRef.current = 0;
+      }
 
     }, undefined, (err) => {
       console.warn('GLB error:', err);
